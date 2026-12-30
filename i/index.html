@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Te invitan a una familia en Misión Familia">
+<meta property="og:description" content="Abre la invitación en tu móvil o tableta.">
+<title>Tu invitación a Misión Familia</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#EEF5F9;color:#13313C;font:18px/1.5 system-ui,Roboto,sans-serif}
+  header{background:linear-gradient(#FF9E6B,#FFE7B0);border-radius:0 0 40px 40px;overflow:hidden}
+  header svg{display:block;width:100%;height:auto;max-height:300px}
+  main{max-width:520px;margin:0 auto;padding:24px 20px 48px}
+  h1{font-size:2rem;line-height:1.15;margin:0 0 8px;font-weight:900}
+  p{margin:8px 0}
+  .soft{color:#54707B;font-size:1rem}
+  .go,.get{display:block;width:100%;border:0;text-align:center;text-decoration:none;font:inherit;font-weight:800;font-size:1.15rem;padding:18px;border-radius:22px;color:#13313C;cursor:pointer}
+  .go{background:#FFC53D;box-shadow:0 5px 0 #B98F2C;margin:22px 0 12px}
+  .get{background:#D8EEFB;margin:14px 0 8px}
+  .card{background:#fff;border-radius:26px;padding:20px;margin-top:22px}
+  h2{font-size:1.2rem;margin:0 0 6px}
+  ol{padding-left:22px;margin:12px 0 0}
+  li{margin:10px 0}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 400 210" role="img" aria-label="Una casa entre colinas al atardecer">
+    <circle cx="96" cy="92" r="44" fill="#FF7A3D" opacity=".3"/><circle cx="96" cy="92" r="30" fill="#FF7A3D"/>
+    <path d="M0 160Q160 95 400 165V210H0Z" fill="#A9D3B4"/>
+    <path d="M250 118h50v50h-50z" fill="#fff"/><path d="M242 120l33-28 33 28z" fill="#C83A24"/><path d="M280 140h12v28h-12z" fill="#0B5563"/><path d="M258 130h12v12h-12z" fill="#FFC53D"/>
+    <path d="M0 175Q200 120 400 178V210H0Z" fill="#28978C"/>
+  </svg>
+</header>
+<main>
+  <div id="bad" hidden>
+    <h1>A este enlace le falta una parte</h1>
+    <p>Vuelve al correo y toca el enlace entero, o pide que te manden otra invitación.</p>
+  </div>
+  <div id="good" hidden>
+    <h1>Te invitan a una familia</h1>
+    <p id="where">Ábrelo en el móvil o la tableta que vas a usar.</p>
+    <a class="go" id="open" href="#">Ya tengo la app: entrar</a>
+    <div class="card">
+      <h2>¿Aún no tienes Misión Familia?</h2>
+      <p>Descárgala, instálala y ábrela. Tu invitación te estará esperando.</p>
+      <button class="get" id="get" type="button">Descargar la app</button>
+      <p class="soft" id="note" role="status"></p>
+      <ol>
+        <li>Abre el archivo descargado, <b>MisionFamilia.apk</b>.</li>
+        <li>Si Android no te deja, toca <b>Ajustes</b>, activa <b>Permitir desde esta fuente</b>, vuelve atrás y toca <b>Instalar</b>.</li>
+        <li>Abre la app y entra con la cuenta de Google de este correo.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="soft">Esta página no guarda nada ni te pide ningún dato.</p>
+</main>
+<script>
+(function () {
+  var APK = "https://github.com/joanccr/mision-familia-descargas/releases/latest/download/MisionFamilia.apk", APP = "com.misionfamilia.app";
+  var $ = function (id) { return document.getElementById(id); };
+  var code = (location.hash || "").slice(1).trim().toUpperCase();
+  if (!/^[A-Z0-9]{24}$/.test(code)) { $("bad").hidden = false; return; }
+  $("good").hidden = false;
+  var android = /android/i.test(navigator.userAgent), here = location.href.split("#")[0] + "#" + code;
+  if (android) $("open").href = "intent://invitacion?c=" + code + "#Intent;scheme=" + APP + ";package=" + APP + ";S.browser_fallback_url=" + encodeURIComponent(here) + ";end";
+  else { $("open").hidden = true; $("where").textContent = "Este enlace es para un móvil o una tableta Android. Ábrelo allí."; }
+  $("get").onclick = function () {
+    // El enlace se copia antes de descargar: la app lo encuentra la primera vez que se abre.
+    var copied = navigator.clipboard ? navigator.clipboard.writeText(here) : Promise.reject();
+    copied.then(function () { $("note").textContent = "Descargando. Cuando la abras, tu invitación ya estará puesta."; },
+                function () { $("note").textContent = "Descargando. Después de instalarla, vuelve a tocar el enlace del correo."; })
+      .then(function () { location.href = APK; });
+  };
+})();
+</script>
+</body>
+</html>
