@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Misión Familia</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#EEF5F9;color:#13313C;font:18px/1.5 system-ui,Roboto,sans-serif}
+  header{background:linear-gradient(#8FD3F7,#D3EEFC);border-radius:0 0 40px 40px;overflow:hidden}
+  header svg{display:block;width:100%;height:auto;max-height:300px}
+  main{max-width:520px;margin:0 auto;padding:24px 20px 48px}
+  h1{font-size:2.1rem;line-height:1.1;margin:0 0 8px;font-weight:900}
+  p{margin:8px 0}
+  .soft{color:#54707B;font-size:1rem}
+  .go{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:1.15rem;padding:18px;border-radius:22px;background:#FFC53D;color:#13313C;box-shadow:0 5px 0 #B98F2C;margin:22px 0 12px}
+  .card{background:#fff;border-radius:26px;padding:20px;margin-top:22px}
+  h2{font-size:1.2rem;margin:0 0 6px}
+  ol{padding-left:22px;margin:0}
+  li{margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 400 210" role="img" aria-label="Una casa entre colinas, con el sol">
+    <circle cx="300" cy="70" r="44" fill="#FFC53D" opacity=".35"/><circle cx="300" cy="70" r="30" fill="#FFC53D"/>
+    <path d="M0 160Q160 95 400 165V210H0Z" fill="#A1DBD3"/>
+    <path d="M250 118h50v50h-50z" fill="#fff"/><path d="M242 120l33-28 33 28z" fill="#C83A24"/><path d="M280 140h12v28h-12z" fill="#0B5563"/><path d="M258 130h12v12h-12z" fill="#FFC53D"/>
+    <path d="M0 175Q200 120 400 178V210H0Z" fill="#28978C"/>
+  </svg>
+</header>
+<main>
+  <h1>Misión Familia</h1>
+  <p>Tiempo de pantalla, misiones y premios para toda la familia.</p>
+  <a class="go" id="go" href="https://github.com/joanccr/mision-familia-descargas/releases/latest/download/MisionFamilia.apk">Descargar la app</a>
+  <p class="soft" id="which">Siempre la última versión. Para móviles y tabletas Android.</p>
+  <div class="card">
+    <h2>Cómo se instala</h2>
+    <ol>
+      <li>Abre el archivo descargado, <b>MisionFamilia.apk</b>.</li>
+      <li>Si Android no te deja, toca <b>Ajustes</b>, activa <b>Permitir desde esta fuente</b>, vuelve atrás y toca <b>Instalar</b>. Solo pasa la primera vez.</li>
+      <li>Abre la app y elige si es tu móvil o el de tu hijo.</li>
+    </ol>
+  </div>
+  <p class="soft">Después se actualiza sola. Esta página no te pide ningún dato.</p>
+</main>
+<script>
+  // Con conexión a GitHub, el botón lleva al archivo exacto de la última versión: así ningún navegador reutiliza una descarga vieja.
+  fetch("https://api.github.com/repos/joanccr/mision-familia-descargas/releases/latest", {cache: "no-store"})
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var a = j && j.assets.filter(function (x) { return /\.apk$/.test(x.name); })[0];
+      if (!a) return;
+      document.getElementById("go").href = a.browser_download_url;
+      document.getElementById("which").textContent = "Versión " + j.tag_name.replace("v", "") + ", la última. Para móviles y tabletas Android.";
+    }).catch(function () {});
+</script>
+</body>
+</html>
